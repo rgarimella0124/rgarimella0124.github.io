@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /daily-log.md
+
+Sitemap: https://rgarimella0124.github.io/sitemap.xml
