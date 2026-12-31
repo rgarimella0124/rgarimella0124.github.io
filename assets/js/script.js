@@ -65,7 +65,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 
 const revealTargets = document.querySelectorAll(
-  ".story-card, .metric, .platform-grid article, .proof-grid article, .layer, .record-grid article, .dossier-panel, .flow-node, .pipe-step, .route-map li, .route-debrief li, .cluster-board, .client-grid article, .mission-status, .mission-log li, .flight-kit, .comms-hero, .connect-grid a, .chapter-next"
+  ".story-card, .metric, .platform-grid article, .proof-grid article, .layer, .record-grid article, .dossier-panel, .flow-node, .pipe-step, .route-map li, .route-debrief li, .client-grid article, .mission-status, .mission-log li, .flight-kit, .comms-hero, .connect-grid a, .chapter-next, .impact-strip li, .report, .writing-grid a"
 );
 
 if (!reduceMotion && "IntersectionObserver" in window) {
@@ -123,38 +123,6 @@ if ("IntersectionObserver" in window) {
   counters.forEach((el) => {
     el.textContent = `${el.dataset.count}${el.dataset.suffix || ""}`;
   });
-}
-
-const cluster = document.querySelector("[data-cluster]");
-if (cluster) {
-  const readyEl = cluster.querySelector("[data-ready]");
-  const replicaEl = cluster.querySelector("[data-replicas]");
-  const healPod = cluster.querySelector(".pod.heal");
-  const steps = [...cluster.querySelectorAll(".heal-steps li")];
-  const frames = [
-    { ready: "11/12", replicas: "6 pods", step: 0, heal: true },
-    { ready: "11/12", replicas: "6 pods", step: 1, heal: true },
-    { ready: "12/12", replicas: "6 pods", step: 2, heal: false },
-    { ready: "12/12", replicas: "12 pods", step: 3, heal: false },
-    { ready: "12/12", replicas: "8 pods", step: 3, heal: false },
-  ];
-  let frame = 0;
-
-  const paint = () => {
-    const state = frames[frame];
-    if (readyEl) readyEl.textContent = state.ready;
-    if (replicaEl) replicaEl.textContent = state.replicas;
-    if (healPod) healPod.classList.toggle("heal", state.heal);
-    steps.forEach((step, index) => step.classList.toggle("is-active", index === state.step));
-  };
-
-  paint();
-  if (!reduceMotion) {
-    window.setInterval(() => {
-      frame = (frame + 1) % frames.length;
-      paint();
-    }, 2200);
-  }
 }
 
 const canvas = document.getElementById("field");
