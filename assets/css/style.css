@@ -181,15 +181,30 @@ main,
 }
 
 .topnav a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+  line-height: 1.15;
+}
+
+.topnav a small {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--glow);
 }
 
 .topnav a:hover,
-.topnav a.is-active {
+.topnav a.is-active,
+.topnav a:hover small,
+.topnav a.is-active small {
   color: var(--ice);
 }
 
@@ -240,12 +255,32 @@ main,
 }
 
 .mobile-nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0.55rem 0;
   font-family: var(--mono);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.mobile-nav a small {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--glow);
+}
+
+.mobile-nav .mobile-resume {
+  margin-top: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  color: var(--ice);
 }
 
 .rail {
@@ -256,7 +291,7 @@ main,
   width: min(var(--max), calc(100% - 2 * var(--pad)));
   margin: 0 auto;
   padding: 5.5rem 0 2rem;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 6.4rem;
 }
 
 .hero {
@@ -529,6 +564,16 @@ h2 {
   font-size: 1.4rem;
 }
 
+.route-map em,
+.route-debrief em {
+  display: block;
+  margin: 0.2rem 0 0.15rem;
+  color: var(--ice);
+  font-style: normal;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
 .route-map span,
 .route-debrief span {
   color: var(--muted);
@@ -558,7 +603,15 @@ h2 {
 .chapter-index {
   color: var(--glow);
   font-size: 0.74rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.55rem;
+}
+
+.chapter-plain {
+  max-width: 42rem;
+  margin: 0 0 0.85rem;
+  color: var(--ice);
+  font-size: 1.02rem;
+  line-height: 1.45;
 }
 
 .chapter-head p:last-child {
@@ -781,6 +834,12 @@ h2 {
 .cluster-head dd {
   font-family: var(--serif);
   font-size: 1.2rem;
+}
+
+.cluster-note {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .node-grid {
@@ -1551,8 +1610,12 @@ h2 {
   }
 
   .topnav a {
-    font-size: 0.66rem;
-    letter-spacing: 0.06em;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  .topnav a small {
+    font-size: 0.58rem;
   }
 
   .menu-btn,
@@ -1676,7 +1739,7 @@ h2 {
   }
 
   .scene {
-    padding-top: 6.5rem;
+    padding-top: 7.1rem;
   }
 }
 
